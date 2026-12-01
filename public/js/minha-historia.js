@@ -1,13 +1,14 @@
-// Carrossel de imagens dos "Jogos que me marcaram"
-// Cada jogo tem a pasta onde ficam as imagens e a lista de imagens.
-// A primeira imagem da lista (posição 0) é sempre a CAPA do jogo.
+// Carrosséis de imagens da página Minha História
+// Cada item tem a pasta onde ficam as imagens e a lista de imagens.
+// A primeira imagem da lista (posição 0) é a que aparece primeiro.
+// Os itens 0 a 3 são os "Jogos que me marcaram" e o item 4 é o SAVE 02 (meu DS).
 
-let pastaJogos = "images/jogos que me marcaram/";
+let pastaImagens = "images/";
 
 let jogos = [
     {
         nome: "Mario Kart DS",
-        pasta: "mario kart ds/",
+        pasta: "jogos que me marcaram/mario kart ds/",
         imagens: [
             "photoroom-20251117_220644_41-0chzyuifja.webp",
             "images (1).jpg",
@@ -17,7 +18,7 @@ let jogos = [
     },
     {
         nome: "Pokémon Diamond",
-        pasta: "Pokemon diamond/",
+        pasta: "jogos que me marcaram/Pokemon diamond/",
         imagens: [
             "71lvijDJomL._AC_SX679_.jpg",
             "775858131a8d1bdc5485a15fc8a06de6.jpg",
@@ -27,7 +28,7 @@ let jogos = [
     },
     {
         nome: "Castlevania: Order of Ecclesia",
-        pasta: "Castlevania order of ecclesia/",
+        pasta: "jogos que me marcaram/Castlevania order of ecclesia/",
         imagens: [
             "cvecclesia-sq-1643761524486.webp",
             "5.webp",
@@ -38,7 +39,7 @@ let jogos = [
     },
     {
         nome: "Pokémon Soul Silver",
-        pasta: "Pokemon Soul silver/",
+        pasta: "jogos que me marcaram/Pokemon Soul silver/",
         imagens: [
             "Nintendo-Ds-Pok-mon-Soulsilver-Version_1735594931_gg.avif",
             "110ddc293ae763486b89a3cbcceb851d.gif",
@@ -47,11 +48,19 @@ let jogos = [
             "Print 5.png",
             "print3.webp"
         ]
+    },
+    {
+        nome: "Meu Nintendo DS",
+        pasta: "",
+        imagens: [
+            "minha-historia-natal-2012.jpg",
+            "meuds_para_a_tela_inicial.jpg"
+        ]
     }
 ];
 
-// Guarda em qual imagem cada jogo está (todos começam na capa = 0)
-let posicao = [0, 0, 0, 0];
+// Guarda em qual imagem cada carrossel está (todos começam na primeira = 0)
+let posicao = [0, 0, 0, 0, 0];
 
 // Mostra na tela a imagem atual do jogo de número "i"
 function mostrarImagem(i) {
@@ -59,7 +68,7 @@ function mostrarImagem(i) {
     let atual = posicao[i];
 
     let imagem = document.getElementById("img_jogo" + i);
-    imagem.src = pastaJogos + jogo.pasta + jogo.imagens[atual];
+    imagem.src = pastaImagens + jogo.pasta + jogo.imagens[atual];
     imagem.alt = jogo.nome + " - imagem " + (atual + 1);
 
     let contador = document.getElementById("contador_jogo" + i);
@@ -90,7 +99,7 @@ function voltarImagem(i) {
     mostrarImagem(i);
 }
 
-// Chamada quando a página carrega: mostra a capa de cada um dos jogos
+// Chamada quando a página carrega: mostra a primeira imagem de cada carrossel
 function iniciarCarrossel() {
     for (let i = 0; i < jogos.length; i++) {
         posicao[i] = 0;
