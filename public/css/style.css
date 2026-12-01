@@ -160,6 +160,10 @@ a:hover {
     margin-bottom: 10px;
 }
 
+.sobre-texto-cheio p {
+    margin-bottom: 10px;
+}
+
 .img-vazia {
     width: 44%;
     height: 220px;
