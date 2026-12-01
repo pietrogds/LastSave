@@ -6,11 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LastSave | Minha História</title>
     <script src="js/sessao.js"></script>
+    <script src="js/minha-historia.js"></script>
     <link rel="stylesheet" href="css/style.css">
     <link rel="icon" href="images/lastsave.ico">
 </head>
 
-<body onload="validarSessao()">
+<body onload="validarSessao(); iniciarCarrossel()">
 
     <div class="header" id="topo">
         <div class="container">
@@ -156,31 +157,123 @@
         <div class="container">
             <div class="painel">
                 <h2 class="titulo-secao">Jogos que me marcaram</h2>
-                <p class="subtitulo">Em breve: os jogos que fizeram parte da minha vida.</p>
+                <p class="subtitulo">
+                    Alguns jogos não ficam só na memória: eles ficam guardados no coração. Esses são os quatro
+                    que mais marcaram a minha vida. Use as setas para ver as imagens de cada um.
+                </p>
 
-                <div class="cards">
-                    <div class="card">
-                        <div class="img-vazia">Imagem do jogo</div>
-                        <h3>Jogo 1</h3>
-                        <p>Em breve.</p>
+                <div class="save">
+                    <h3><span class="selo selo-azul">JOGO 01</span> Mario Kart DS</h3>
+                    <div class="sobre">
+                        <div class="sobre-texto">
+                            <p>
+                                O <b>Mario Kart DS</b> foi um dos <b>primeiros jogos que eu joguei com o meu irmão</b>.
+                                Eram tardes inteiras escolhendo personagem, disputando cada curva e tentando acertar
+                                aquele casco vermelho bem na reta final. Às vezes ele ganhava, às vezes eu ganhava,
+                                mas a diversão era sempre a mesma.
+                            </p>
+                            <p>
+                                Hoje, quando eu olho para esse jogo, não vejo só uma corrida de kart: vejo
+                                <b>muitas boas memórias</b> de quando eu jogava com ele. É impossível ouvir a
+                                musiquinha das pistas sem lembrar dessa época e abrir um sorriso.
+                            </p>
+                        </div>
+                        <div class="figura-lado">
+                            <div class="carrossel">
+                                <img class="carrossel-img" id="img_jogo0" src="" alt="Mario Kart DS">
+                            </div>
+                            <div class="carrossel-controles">
+                                <button class="carrossel-seta" onclick="voltarImagem(0)">&#9664;</button>
+                                <span class="legenda" id="contador_jogo0"></span>
+                                <button class="carrossel-seta" onclick="avancarImagem(0)">&#9654;</button>
+                            </div>
+                        </div>
                     </div>
+                </div>
 
-                    <div class="card">
-                        <div class="img-vazia">Imagem do jogo</div>
-                        <h3>Jogo 2</h3>
-                        <p>Em breve.</p>
+                <div class="save">
+                    <h3><span class="selo selo-azul">JOGO 02</span> Pokémon Diamond</h3>
+                    <div class="sobre">
+                        <div class="sobre-texto">
+                            <p>
+                                O <b>Pokémon Diamond</b> foi como eu fui <b>apresentado ao mundo Pokémon</b>. Escolher
+                                o meu primeiro inicial, capturar Pokémon pela grama alta e enfrentar os líderes de
+                                ginásio de Sinnoh foi uma aventura que eu nunca tinha vivido antes.
+                            </p>
+                            <p>
+                                Até hoje ele me dá uma <b>nostalgia enorme</b> da época em que eu joguei pela primeira
+                                vez. O jogo é simplesmente incrível e é considerado por muitos fãs, até hoje, o Pokémon
+                                com a <b>trilha sonora mais bem trabalhada</b> de todas. Cada cidade e cada rota têm
+                                uma música que marca.
+                            </p>
+                        </div>
+                        <div class="figura-lado">
+                            <div class="carrossel">
+                                <img class="carrossel-img" id="img_jogo1" src="" alt="Pokémon Diamond">
+                            </div>
+                            <div class="carrossel-controles">
+                                <button class="carrossel-seta" onclick="voltarImagem(1)">&#9664;</button>
+                                <span class="legenda" id="contador_jogo1"></span>
+                                <button class="carrossel-seta" onclick="avancarImagem(1)">&#9654;</button>
+                            </div>
+                        </div>
                     </div>
+                </div>
 
-                    <div class="card">
-                        <div class="img-vazia">Imagem do jogo</div>
-                        <h3>Jogo 3</h3>
-                        <p>Em breve.</p>
+                <div class="save">
+                    <h3><span class="selo selo-azul">JOGO 03</span> Castlevania: Order of Ecclesia</h3>
+                    <div class="sobre">
+                        <div class="sobre-texto">
+                            <p>
+                                O <b>Castlevania: Order of Ecclesia</b> foi o meu <b>primeiro contato com o mundo de
+                                Castlevania</b>. O clima sombrio, os castelos enormes e os chefes gigantes me
+                                prenderam de um jeito que me <b>convidou a jogar e testar os outros jogos da
+                                franquia</b>.
+                            </p>
+                            <p>
+                                Ele é considerado <b>um dos jogos mais difíceis da franquia</b>, e mesmo assim eu gostava
+                                muito dele, mesmo sendo pequeno e com poucas habilidades. Eu morria, tentava de novo
+                                e não desistia, e cada chefe derrotado parecia uma conquista enorme.
+                            </p>
+                        </div>
+                        <div class="figura-lado">
+                            <div class="carrossel">
+                                <img class="carrossel-img" id="img_jogo2" src="" alt="Castlevania: Order of Ecclesia">
+                            </div>
+                            <div class="carrossel-controles">
+                                <button class="carrossel-seta" onclick="voltarImagem(2)">&#9664;</button>
+                                <span class="legenda" id="contador_jogo2"></span>
+                                <button class="carrossel-seta" onclick="avancarImagem(2)">&#9654;</button>
+                            </div>
+                        </div>
                     </div>
+                </div>
 
-                    <div class="card">
-                        <div class="img-vazia">Imagem do jogo</div>
-                        <h3>Jogo 4</h3>
-                        <p>Em breve.</p>
+                <div class="save">
+                    <h3><span class="selo selo-azul">JOGO 04</span> Pokémon Soul Silver</h3>
+                    <div class="sobre">
+                        <div class="sobre-texto">
+                            <p>
+                                Com o <b>Pokémon Soul Silver</b> eu percebi que a obra de arte que é Pokémon
+                                <b>não era uma obra centralizada</b>. Depois de tanto tempo em Sinnoh, chegar em Johto
+                                e Kanto foi como descobrir um mundo novo dentro do mundo que eu já amava.
+                            </p>
+                            <p>
+                                Foi aí que eu entendi que <b>cada geração tem o seu diferencial</b>: novas regiões,
+                                novos Pokémon, novas histórias e novas músicas. E que os jogos de Pokémon são,
+                                sempre, <b>experiências incríveis</b>.
+                            </p>
+                        </div>
+                        <div class="figura-lado">
+                            <div class="carrossel">
+                                <img class="carrossel-img" id="img_jogo3" src="" alt="Pokémon Soul Silver">
+                            </div>
+                            <div class="carrossel-controles">
+                                <button class="carrossel-seta" onclick="voltarImagem(3)">&#9664;</button>
+                                <span class="legenda" id="contador_jogo3"></span>
+                                <button class="carrossel-seta" onclick="avancarImagem(3)">&#9654;</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
